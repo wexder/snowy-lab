@@ -30,7 +30,7 @@ let
   clear = rgba palette.base 0;
 in
 {
-  config = lib.mkIf (cfg.enable && cfg.kind == "hyprland") {
+  config = lib.mkIf cfg.enable {
     programs.zathura = {
       enable = true;
       options = {

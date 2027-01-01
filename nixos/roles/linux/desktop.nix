@@ -43,7 +43,6 @@ in
     lib.mkMerge [
       {
         security.rtkit.enable = true;
-        security.pam.services.swaylock = { };
         security.pam.services.hyprlock = { };
 
         programs.xwayland.enable = true;
@@ -107,7 +106,6 @@ in
           pkgs.swappy
           pkgs.slurp
           pkgs.onlyoffice-desktopeditors
-          stable.wallutils
 
           zen-browser.default
           helium-browser.default

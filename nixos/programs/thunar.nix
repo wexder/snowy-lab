@@ -44,7 +44,7 @@ let
   ];
 in
 {
-  config = lib.mkIf (cfg.enable && cfg.kind == "hyprland") {
+  config = lib.mkIf cfg.enable {
     # Thunar keeps its preferences in xfconf. Only the keys listed here are
     # pinned; anything else changed in its preferences dialog still sticks.
     xfconf.settings.thunar = {

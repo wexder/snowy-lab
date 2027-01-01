@@ -13,12 +13,6 @@ in
 {
   options.roles.desktop = {
     enable = lib.mkEnableOption "Enable desktop";
-    kind = lib.mkOption {
-      type = lib.types.enum [
-        "sway"
-        "hyprland"
-      ];
-    };
     wallpaper = lib.mkOption {
       description = "File in ~/.config/wallpapers to show as the desktop background.";
       type = lib.types.str;

@@ -71,9 +71,6 @@ in
   imports = [
     ./audio.nix
     ./desktop.nix
-    ./mako.nix
-    ./wofi.nix
-    ./waybar.nix
     ./kanshi.nix
     ./quickshell.nix
     ./theme.nix
@@ -81,7 +78,7 @@ in
     ./zathura.nix
   ];
 
-  config = lib.mkIf (cfg.kind == "hyprland") {
+  config = lib.mkIf cfg.enable {
     home.file.".config/hypr/murder.sh" = {
       text = builtins.readFile ./hyprland/kill.sh;
       executable = true;

@@ -398,7 +398,7 @@ let
   '';
 in
 {
-  config = lib.mkIf (cfg.enable && cfg.kind == "hyprland") {
+  config = lib.mkIf cfg.enable {
     gtk.font = {
       # Pango cannot ask for 450 by number; see roles.quickshell.font.
       name = font.pangoFamily;

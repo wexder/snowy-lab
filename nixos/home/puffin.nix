@@ -9,7 +9,6 @@
     ../programs/ghostty.nix
     ../programs/git.nix
     ../programs/desktop.nix
-    # ../programs/sway.nix
     ../programs/hyprland.nix
     ../programs/virtManager.nix
     ../programs/zsh.nix
@@ -19,7 +18,6 @@
   roles = {
     desktop = {
       enable = true;
-      kind = "hyprland";
       scale = 1.5;
       # Solid backgrounds for the terminal, GTK apps and zathura. Text over a
       # see-through window picks up the wallpaper behind it, which costs
