@@ -41,6 +41,7 @@
   roles = {
     laptop = {
       enable = true;
+      intelLpmd = true;
     };
     cad = {
       enable = false;
