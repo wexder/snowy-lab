@@ -9,6 +9,7 @@
     ../programs/git.nix
     ../programs/virtManager.nix
     ../programs/zsh.nix
+    ../programs/tmux.nix
     ./common.nix
   ];
 

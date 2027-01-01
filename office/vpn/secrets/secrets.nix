@@ -4,7 +4,12 @@ let
 
   vpn1 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA3OgKxomxS9PuAYStLsO5moeoJAPL+HXgPlFvlupMtk";
   vpn2 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDxnZHGFD2U/if6GvFyYyATcQN8rVFKFkQx2xO7eJBmM";
-  machines = [ vpn1 vpn2 ];
+  vpn3 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIECXrKpjZ/nfjcQ+nbZ4erXqBKEGvi84LV2M59jyAFKa";
+  machines = [
+    vpn1
+    vpn2
+    vpn3
+  ];
 in
 {
   "oudaddy.age".publicKeys = users ++ machines ++ [ ];

@@ -24,7 +24,7 @@
     zen-browser.url = "github:youwen5/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
 
-    tuxedo-nixos.url = "github:sund3RRR/tuxedo-nixos";
+    tuxedo-nixos.url = "github:sund3RRR/tuxedo-nixos/v2.1.23";
 
     helium.url = "github:vikingnope/helium-browser-nix-flake";
     helium.inputs.nixpkgs.follows = "nixpkgs";
@@ -67,6 +67,9 @@
 
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
 
+    claude.url = "github:sadjow/claude-code-nix";
+    claude.inputs.nixpkgs.follows = "nixpkgs";
+
     claude-desktop-nix.url = "github:JolloDede/claude-desktop-nix";
   };
 
@@ -93,6 +96,7 @@
       doubletake,
       padctl,
       nixpkgs-xr,
+      claude,
       claude-desktop-nix,
       ...
     }@attrs:
@@ -169,6 +173,7 @@
                 padctlSrc = padctl;
                 quickshell_pkg = quickshell.packages.${node.system}.default;
                 xr_pkgs = nixpkgs-xr.packages.${node.system};
+                claude = claude.packages.${node.system};
                 claude_desktop = claude-desktop-nix.packages.${node.system}.default;
                 isLinux = true;
               };

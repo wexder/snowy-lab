@@ -23,7 +23,8 @@
     "sr_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
+  boot.kernelModules = [ "kvm-amd" ];
+  hardware.cpu.amd.updateMicrocode = true;
   boot.extraModulePackages = [ ];
   boot.binfmt.emulatedSystems = [
     "aarch64-linux"
@@ -57,4 +58,9 @@
   environment.systemPackages = [
     pkgs.nut
   ];
+
+  boot.kernel.sysctl = {
+    # ScyllaDB uses this
+    "fs.aio-max-nr" = 1048576;
+  };
 }

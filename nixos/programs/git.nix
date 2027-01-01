@@ -11,6 +11,13 @@
         email = "wexder19@gmail.com";
         name = "Vladimir Zahradnik";
       };
+      pull = {
+        rebase = true;
+      };
+      rebase = {
+        autoStash = true;
+      };
+
     };
   };
 }

@@ -71,6 +71,9 @@
     pkgs.htop
     pkgs.jq
     pkgs.neovim
+    pkgs.imagemagick # nvim images
+    pkgs.ghostscript # nvim pdf
+    pkgs.mermaid-cli # nvim diagrams
     pkgs.tree-sitter
     pkgs.wget
     pkgs.curl
@@ -84,7 +87,6 @@
     pkgs.ssh-to-age
     pkgs.nushell
     pkgs.zig # CC compiler
-    pkgs.mosh
   ];
 
   environment.sessionVariables = {
@@ -96,6 +98,10 @@
     settings = {
       PermitRootLogin = "yes";
     };
+  };
+
+  programs.mosh = {
+    enable = true;
   };
 
   security.polkit = {
@@ -135,6 +141,9 @@
         file = ./secrets/walrus_cg_wg_pk.age;
       };
       puffinWgPk.file = ./secrets/puffin_cg_wg_pk.age;
+      attic_env.file = ./secrets/attic.age;
+      gdBikeshWg.file = ./secrets/wg_gd_bikest.age;
+      oictOpenvpn.file = ./secrets/oict_openvpn.age;
     };
 
     identityPaths = [

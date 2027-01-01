@@ -1,12 +1,28 @@
-{ pkgs, ip, ... }: {
+{
+  pkgs,
+  ip,
+  lib,
+  ...
+}:
+{
 
   # point local resolvectl to coredns
   networking.resolvconf.useLocalResolver = true;
   networking.networkmanager.insertNameservers = [ "127.0.0.1" ];
 
+  networking.interfaces.ens3 = {
+    useDHCP = true;
+    ipv4.addresses = [
+      {
+        address = "192.168.240.193";
+        prefixLength = 24;
+      }
+    ];
+  };
+
   networking.ucarp = {
     enable = true;
-    interface = "enX0";
+    interface = lib.mkDefault "enX0";
     srcIp = ip;
     addr = "192.168.240.250";
     vhId = 250; # not sure what this is

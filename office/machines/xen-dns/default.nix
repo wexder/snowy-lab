@@ -1,11 +1,13 @@
-{ nixpkgs
-, disko
-, agenix
-, deploy-rs
-} @attrs:
+{
+  nixpkgs,
+  disko,
+  agenix,
+  deploy-rs,
+}@attrs:
 
 let
-  makeOs = ip:
+  makeOs =
+    ip:
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = attrs // {
@@ -18,16 +20,18 @@ let
       ];
     };
 
-  makeNode = ip:
-    {
-      sshUser = "root";
-      hostname = ip;
-      sshOpts = [ "-i" "~/.ssh/AI" ];
-      profiles.system = {
-        user = "root";
-        path = deploy-rs.lib.x86_64-linux.activate.nixos (makeOs ip);
-      };
+  makeNode = ip: {
+    sshUser = "root";
+    hostname = ip;
+    sshOpts = [
+      "-i"
+      "~/.ssh/AI"
+    ];
+    profiles.system = {
+      user = "root";
+      path = deploy-rs.lib.x86_64-linux.activate.nixos (makeOs ip);
     };
+  };
 in
 {
   deploy = {

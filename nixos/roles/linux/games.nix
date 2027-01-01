@@ -148,6 +148,7 @@ in
       (lib.mkIf cfg.server {
         services.sunshine = {
           enable = true;
+          package = pkgs.sunshine.override { cudaSupport = config.gpus.nvidia.enable; };
           capSysAdmin = true;
           autoStart = true;
         };

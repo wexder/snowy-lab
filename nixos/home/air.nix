@@ -17,7 +17,6 @@
         ../programs/git.nix
         ../programs/zsh.nix
         ../programs/nvim.nix
-        # ../programs/tmux.nix
       ];
 
       services.syncthing = {
