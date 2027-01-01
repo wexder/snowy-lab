@@ -150,6 +150,7 @@ hl.animation({ leaf = "windows", enabled = false })
 hl.on("hyprland.start", function()
   hl.exec_cmd("pypr")
   hl.exec_cmd("playerctld daemon")
+  hl.exec_cmd("kdeconnect-indicator")
 end)
 
 -- Window rules
@@ -172,10 +173,12 @@ hl.window_rule({
   center = true,
 })
 
--- Locked binds (media keys)
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-- Locked binds (media keys), through the shell so they act on the player it
+-- shows (see the "media" IpcHandler in quickshell/shell.qml).
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("qs-ipc call media playPause"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("qs-ipc call media playPause"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("qs-ipc call media next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("qs-ipc call media previous"), { locked = true })
 
 -- Volume and brightness go through the shell so its OSD reacts to them.
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("qs-ipc call audio raise"), { locked = true, repeating = true })
@@ -195,6 +198,8 @@ hl.bind(mod .. " + SHIFT + RETURN", hl.dsp.exec_cmd("thunar"))
 -- used to do on these binds.
 hl.bind(mod .. " + SHIFT + D", hl.dsp.exec_cmd("qs-ipc call panels toggle launcher"))
 hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("qs-ipc call panels toggle clipboard"))
+-- YubiKey one-time codes: Enter copies a fresh code.
+hl.bind(mod .. " + SHIFT + O", hl.dsp.exec_cmd("qs-ipc call panels toggle otp"))
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs-ipc call panels toggle notificationCenter"))
 -- Random wallpaper from ~/.config/wallpapers, through hyprpaper.
 hl.bind("ALT + SHIFT + N", hl.dsp.exec_cmd([[hyprctl hyprpaper wallpaper ",$(find -L ~/.config/wallpapers -type f | shuf -n 1)"]]))
@@ -239,9 +244,9 @@ hl.bind(mod .. " + code:20", hl.dsp.workspace.toggle_special("scratchpad"))
 hl.bind(mod .. " + t", hl.dsp.exec_cmd("pypr toggle term"))
 
 -- Screenshot
-hl.bind("PRINT", hl.dsp.exec_cmd('GRIMBLAST_EDITOR="satty --filename" grimblast edit area'))
+hl.bind("PRINT", hl.dsp.exec_cmd('GRIMBLAST_EDITOR="satty --filename" grimblast --freeze edit area'))
 -- hl.bind("PRINT", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
-hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd('GRIMBLAST_EDITOR="satty --filename" grimblast edit screen'))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd('GRIMBLAST_EDITOR="satty --filename" grimblast --freeze edit screen'))
 
 -- Workspaces
 for i = 1, 10 do
@@ -249,6 +254,12 @@ for i = 1, 10 do
   hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
   hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
+
+-- Move the current workspace to the neighbouring monitor. Sway had these on
+-- mod+Control+less/greater; binds here match the unshifted keysym, so the
+-- same physical keys are spelled SHIFT + comma/period.
+hl.bind(mod .. " + CTRL + SHIFT + comma", hl.dsp.workspace.move({ monitor = "l" }))
+hl.bind(mod .. " + CTRL + SHIFT + period", hl.dsp.workspace.move({ monitor = "r" }))
 
 -- Mouse binds
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

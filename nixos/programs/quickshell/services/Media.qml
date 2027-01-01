@@ -41,7 +41,10 @@ Singleton {
         if (playingNow) {
             root.active = playingNow;
         } else if (!candidates.includes(root.active)) {
-            root.active = candidates[0];
+            // Prefer one with a track loaded: mpris-proxy also exposes the
+            // Bluetooth headphones as a player, which has no metadata and
+            // ignores play/pause.
+            root.active = candidates.find(p => p.trackTitle) ?? candidates[0];
         }
     }
 

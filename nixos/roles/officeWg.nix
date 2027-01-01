@@ -2,9 +2,11 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.roles.officeWg;
-in {
+in
+{
   options.roles.officeWg = {
     enable = lib.mkEnableOption "Enable office wireguard";
     address = lib.mkOption {
@@ -29,7 +31,7 @@ in {
     environment.etc = {
       "systemd/resolved.conf.d/vpn.conf".text = ''
         [Resolve]
-        DNS=192.168.240.193 192.168.240.178
+        DNS=192.168.240.206 192.168.240.193
         Domains=~office.local-k8s.tech. ~office.vpn.
       '';
     };
@@ -47,6 +49,9 @@ in {
               "192.168.251.0/24"
               "192.168.250.0/24"
               "192.168.240.0/24"
+              "10.10.10.0/24"
+              "10.10.20.0/24"
+              "10.10.30.0/24"
             ];
             endpoint = "46.254.69.178:51820";
             publicKey = "0Iko9oTbMfQRte2nAICUlB7wdvngFCWlTJkHs2ovl1U=";

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.config
+import qs.services as Services
 
 // Full-screen overlay hosting a floating panel: used by the launcher, control
 // centre and notification centre. Handles reveal animation, click-outside
@@ -11,6 +12,11 @@ PanelWindow {
 
     default property alias content: contentContainer.data
 
+    // The Panels flag this panel follows. Panels are kept alive while closed,
+    // so closing goes through the flag: writing `shown` directly would replace
+    // the panel's `shown: Services.Panels.<name>` binding, and it would never
+    // open again.
+    property string name: ""
     property bool shown: false
     // "top" | "topRight" | "topLeft" | "center"
     property string placement: "topRight"
@@ -25,7 +31,10 @@ PanelWindow {
     signal dismissed
 
     function close(): void {
-        root.shown = false;
+        if (root.name !== "")
+            Services.Panels.close(root.name);
+        else
+            root.shown = false;
     }
 
     visible: false

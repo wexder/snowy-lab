@@ -12,6 +12,10 @@
   nixpkgs.config = {
     allowUnfree = true;
     allowBroken = true;
+    # nixpkgs flags gtk2 for removal before 27.05, and allowBroken does not
+    # cover these problem notices. onlyoffice-desktopeditors still pulls it
+    # into its FHS env; drop this once it no longer does.
+    problems.handlers."gtk+".broken = "warn";
     permittedInsecurePackages = [
       "electron-25.9.0"
       "electron-39.8.10"
@@ -70,6 +74,7 @@
     pkgs.ssh-to-age
     pkgs.nushell
     pkgs.zig # CC compiler
+    pkgs.mosh
   ];
 
   environment.sessionVariables = {

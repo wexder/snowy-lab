@@ -10,6 +10,7 @@ import qs.modules.bar
 import qs.modules.osd
 import qs.modules.launcher
 import qs.modules.clipboard
+import qs.modules.otp
 import qs.modules.controlcenter
 import qs.modules.notifications
 
@@ -21,29 +22,38 @@ ShellRoot {
     Osd {}
     NotificationPopups {}
 
-    // Panels are only constructed the first time they are opened.
+    // Panels are built in the background once the shell is up, then kept:
+    // each one hides itself while closed (OverlayPanel), so opening it is
+    // instant and its close animation gets to play. Loading them on demand
+    // meant compiling and building the whole panel on every open, and
+    // destroying it on every close.
     LazyLoader {
-        activeAsync: Panels.launcher
+        loading: true
         Launcher {}
     }
 
     LazyLoader {
-        activeAsync: Panels.clipboard
+        loading: true
         ClipboardPanel {}
     }
 
     LazyLoader {
-        activeAsync: Panels.controlCenter
+        loading: true
+        OtpPanel {}
+    }
+
+    LazyLoader {
+        loading: true
         ControlCenter {}
     }
 
     LazyLoader {
-        activeAsync: Panels.notificationCenter
+        loading: true
         NotificationCenter {}
     }
 
     LazyLoader {
-        activeAsync: Panels.calendar
+        loading: true
         CalendarPanel {}
     }
 
@@ -96,6 +106,25 @@ ShellRoot {
 
         function lower(): void {
             Brightness.addValue(-0.05);
+        }
+    }
+
+    // Media keys come through here rather than playerctl, so they control the
+    // player the bar shows. playerctl without playerctld picks the first
+    // player on the bus, which can be the headphones' mpris-proxy entry.
+    IpcHandler {
+        target: "media"
+
+        function playPause(): void {
+            Media.playPause();
+        }
+
+        function next(): void {
+            Media.next();
+        }
+
+        function previous(): void {
+            Media.previous();
         }
     }
 

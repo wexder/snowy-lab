@@ -3,6 +3,7 @@
   lib,
   pkgs,
   quickshell_pkg,
+  doubletake,
   ...
 }:
 let
@@ -15,7 +16,27 @@ let
     font = cfg.font;
     bar = cfg.bar;
     behaviour = cfg.behaviour;
+    inherit displayProfiles;
   });
+
+  # kanshi's named profiles, for the control centre's display switcher.
+  # kanshictl can switch profiles but not list them, so the list is taken from
+  # the same settings kanshi is configured with. Unnamed profiles are left out
+  # because there is no way to switch to them.
+  displayProfiles =
+    let
+      kanshi = config.services.kanshi;
+      named = lib.filter (entry: (entry.profile or null) != null && (entry.profile.name or null) != null) kanshi.settings;
+    in
+    lib.optionals kanshi.enable (
+      map (entry: {
+        inherit (entry.profile) name;
+        outputs = map (output: {
+          inherit (output) criteria;
+          status = if (output.status or null) == null then "enable" else output.status;
+        }) (entry.profile.outputs or [ ]);
+      }) named
+    );
 
   source = pkgs.runCommand "quickshell-config" { } ''
     cp -r ${
@@ -35,6 +56,17 @@ let
 
   qsIpc = pkgs.writeShellScriptBin "qs-ipc" ''
     exec ${qsPackage}/bin/qs -p ${source} ipc "$@"
+  '';
+
+  # Quickshell looks for NetworkManager once, at startup, and has no network for
+  # the rest of its life if it is missing. A rebuild that touches NetworkManager
+  # stops it, restarts the user units, and only then starts it again — so wait
+  # for it, but not forever. This has to be part of ExecStart: home-manager's
+  # activation would block on an ExecStartPre, and NetworkManager is only
+  # started once that activation is done.
+  qsLaunch = pkgs.writeShellScript "quickshell-launch" ''
+    ${lib.getExe' pkgs.glib "gdbus"} wait --system --timeout 15 org.freedesktop.NetworkManager || true
+    exec ${lib.getExe qsPackage} --config ${source}
   '';
 in
 {
@@ -83,7 +115,18 @@ in
         family = "FiraCode Nerd Font";
         mono = "FiraCode Nerd Font Mono";
         symbols = "Symbols Nerd Font Mono";
-        size = 12;
+        # Text weight. FiraCode ships it as its Retina style (450, between
+        # Regular and Medium); light text on black reads thinner than it is.
+        # Each consumer names it its own way, so all three must agree:
+        weight = 450; # the shell (Qt), by number
+        style = "Retina"; # Ghostty, by style name
+        # GTK, zathura and hyprlock go through Pango, which only knows the
+        # standard weight names; fontconfig's per-style family alias gets it.
+        pangoFamily = "FiraCode Nerd Font Ret";
+        # Point sizes: the shell, GTK and Qt applications, and the terminal.
+        size = 13;
+        appSize = 12;
+        terminalSize = 12;
       };
     };
 
@@ -141,6 +184,19 @@ in
       };
       activeConfig = "${source}";
     };
+    systemd.user.services.quickshell.Service.ExecStart = lib.mkForce "${qsLaunch}";
+
+    # The AirPlay sender. Deliberately not wanted by any target: it scans the
+    # network the whole time it runs, so the control centre starts it when the
+    # receiver list opens and stops it when idle (services/AirPlay.qml).
+    systemd.user.services.doubletake = {
+      Unit.Description = "doubletake AirPlay mirroring daemon";
+      Service = {
+        ExecStart = "${lib.getExe doubletake} -daemonize";
+        Restart = "on-failure";
+        RestartSec = 5;
+      };
+    };
 
     # The shell needs these for the pieces it hands off to, and brightnessctl
     # for the backlight OSD.
@@ -149,6 +205,10 @@ in
       pkgs.brightnessctl
       pkgs.networkmanagerapplet
       pkgs.libnotify
+      # OATH codes for the launcher's otp mode.
+      pkgs.yubikey-manager
+      # Screen mirroring in the control centre (services/AirPlay.qml).
+      doubletake
     ];
   };
 }

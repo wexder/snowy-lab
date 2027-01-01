@@ -3,12 +3,15 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.roles.dev;
-in {
+in
+{
   options.roles.dev = {
     enable = lib.mkEnableOption "Enable dev tools";
     android = lib.mkEnableOption "Enable android dev tools";
+    sshfs = lib.mkEnableOption "Enable polar bear sshfs mount";
   };
 
   config = lib.mkIf cfg.enable {

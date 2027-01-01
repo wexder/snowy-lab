@@ -37,17 +37,28 @@
 
   hardware.flipperzero.enable = true;
 
+  networking.extraHosts = ''
+    217.16.182.31 gitlab.onippoint.com
+  '';
+
   roles = {
+    "3d" = {
+      enable = true;
+    };
     laptop = {
       enable = true;
       intelLpmd = true;
     };
     dev = {
       enable = true;
+      sshfs = true;
     };
     desktop = {
       enable = true;
       syncthing = true;
+    };
+    games = {
+      enable = true;
     };
     mccDev = {
       enable = true;

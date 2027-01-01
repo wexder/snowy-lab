@@ -32,9 +32,23 @@ Singleton {
             adapter.enabled = !adapter.enabled;
     }
 
-    function toggleDiscovery(): void {
-        if (adapter)
-            adapter.discovering = !adapter.discovering;
+    // Discovery shares airtime with connected devices and makes Bluetooth
+    // headphones drop out every few seconds, so it never outlives the device
+    // list being open, and stops on its own after a minute regardless.
+    function setDiscovery(on: bool): void {
+        if (!adapter || adapter.discovering === on)
+            return;
+        adapter.discovering = on;
+        if (on)
+            discoveryStop.restart();
+        else
+            discoveryStop.stop();
+    }
+
+    Timer {
+        id: discoveryStop
+        interval: 60000
+        onTriggered: root.setDiscovery(false)
     }
 
     function iconFor(device: BluetoothDevice): string {

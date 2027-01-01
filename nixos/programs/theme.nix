@@ -400,16 +400,20 @@ in
 {
   config = lib.mkIf (cfg.enable && cfg.kind == "hyprland") {
     gtk.font = {
-      name = font.family;
-      size = 11;
+      # Pango cannot ask for 450 by number; see roles.quickshell.font.
+      name = font.pangoFamily;
+      size = font.appSize;
     };
 
     # Read by ghostty/config through its `config-file` line, and loaded after
     # it, so these win over the colours written there.
     xdg.configFile."ghostty/theme".text = ''
+      font-family = ${font.mono}
+      font-style = ${font.style}
+      font-size = ${toString font.terminalSize}
       background = ${palette.base}
       foreground = ${palette.text}
-      background-opacity = ${opacity}
+      background-opacity = ${toString cfg.terminalOpacity}
       cursor-color = ${palette.primary}
       cursor-text = ${palette.onPrimary}
       selection-background = ${palette.primary}

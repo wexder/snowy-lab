@@ -78,7 +78,7 @@ Item {
                     anchors.centerIn: parent
                     text: pill.wsId
                     font.pointSize: Theme.font.small
-                    font.bold: pill.focused
+                    font.weight: pill.focused ? Font.Bold : Theme.font.weight
                     // Occupied workspaces show their number; empty ones fade
                     // back so the bar stays quiet.
                     opacity: pill.focused || pill.occupied ? 1 : 0.35

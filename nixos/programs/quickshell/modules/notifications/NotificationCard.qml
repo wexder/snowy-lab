@@ -104,7 +104,7 @@ StyledRect {
                         Layout.fillWidth: true
                         text: root.notification?.summary ?? ""
                         font.pointSize: Theme.font.normal
-                        font.bold: true
+                        font.weight: Font.Bold
                         maximumLineCount: 2
                         wrapMode: Text.WordWrap
                     }
@@ -144,7 +144,7 @@ StyledRect {
             font.pointSize: Theme.font.small
             wrapMode: Text.WordWrap
             maximumLineCount: 6
-            onLinkActivated: link => Quickshell.execDetached(["xdg-open", link])
+            onLinkActivated: link => Services.Launch.app(["xdg-open", link])
         }
 
         RowLayout {

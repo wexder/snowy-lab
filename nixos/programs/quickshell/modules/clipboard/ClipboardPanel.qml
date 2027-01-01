@@ -11,6 +11,7 @@ import qs.services as Services
 OverlayPanel {
     id: root
 
+    name: "clipboard"
     shown: Services.Panels.clipboard
     onDismissed: Services.Panels.close("clipboard")
 
@@ -27,6 +28,7 @@ OverlayPanel {
     onShownChanged: {
         if (shown) {
             query = "";
+            input.text = "";
             selectedIndex = 0;
             // The history changes as you copy, so re-read it on every open.
             Services.Clip.refresh();
@@ -85,6 +87,7 @@ OverlayPanel {
                     placeholderTextColor: Theme.palette.muted
                     color: Theme.palette.text
                     font.family: Theme.font.family
+                    font.weight: Theme.font.weight
                     font.pointSize: Theme.font.normal
                     selectByMouse: true
                     selectionColor: Theme.palette.accent

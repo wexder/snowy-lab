@@ -89,7 +89,8 @@ Singleton {
         readonly property string family: _.family ?? "FiraCode Nerd Font"
         readonly property string mono: _.mono ?? "FiraCode Nerd Font Mono"
         readonly property string symbols: _.symbols ?? "Symbols Nerd Font Mono"
-        readonly property int size: _.size ?? 12
+        readonly property int weight: _.weight ?? 400
+        readonly property int size: _.size ?? 13
     }
 
     component Bar: QtObject {
