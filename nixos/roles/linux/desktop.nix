@@ -10,6 +10,9 @@
 let
   cfg = config.roles.desktop;
   hyprlandPkgs = hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  pipewirePatched = pkgs.pipewire.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ../../patches/pipewire-bluez5-sco-stale-error.patch ];
+  });
 in
 {
   options.roles.desktop = {
@@ -68,9 +71,11 @@ in
         programs.xfconf.enable = true;
         services.tumbler.enable = true;
 
-        fonts.packages = [
-        ]
-        ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+        fonts.packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+
+        # Anything that asks for "monospace" gets the desktop font. The shell,
+        # GTK and the terminal name it directly, through roles.quickshell.font.
+        fonts.fontconfig.defaultFonts.monospace = [ "FiraCode Nerd Font Mono" ];
 
         networking.firewall.allowedTCPPortRanges = [
           # kdeconnect
@@ -175,13 +180,22 @@ in
           wireplumber.enable = true;
           # jack.enable = true;
 
-          # BlueZ 5.87 refuses Acquire (NotAuthorized) on the aptX transport
-          # when a phone/tablet streams to us, so drop the vendor codecs and
-          # force AAC/SBC.
+          # Bluetooth headset mode (HFP) only works once per connection: the
+          # second switch into it finds the SCO transport still in the error
+          # state the previous release left, and both mic and output fail.
+          # The bluez5 plugin runs inside WirePlumber and is loaded from the
+          # PipeWire it was built against, so it is rebuilt on the patched
+          # one. Scoped here rather than in an overlay, which would rebuild
+          # everything that links PipeWire.
+          package = pipewirePatched;
+          wireplumber.package = pkgs.wireplumber.override { pipewire = pipewirePatched; };
+
+          # All codecs are left enabled. Note that BlueZ 5.87 refused Acquire
+          # (NotAuthorized) on the aptX transport when a phone/tablet streamed
+          # to us; if that comes back, restrict them with bluez5.codecs.
           wireplumber.configPackages = [
             (pkgs.writeTextDir "share/wireplumber/wireplumber.conf.d/51-bluez-codecs.conf" ''
               monitor.bluez.properties = {
-                bluez5.codecs = [ sbc sbc_xq aac ]
                 bluez5.enable-sbc-xq = true
               }
             '')

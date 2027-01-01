@@ -42,7 +42,7 @@
     };
     quickshell = {
       # add ?ref=<tag> to track a tag
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "git+https://git.outfoxxed.me/quickshell/quickshell";
 
       # THIS IS IMPORTANT
       # Mismatched system dependencies will lead to crashes and other issues.
@@ -51,6 +51,11 @@
     panoply = {
       url = "github:Code-Growers/panoply";
     };
+    # AirPlay sender behind the control centre's screen mirroring.
+    doubletake = {
+      url = "github:omarroth/doubletake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # will be swapped for my own solution
     deploy-rs.url = "github:serokell/deploy-rs";
@@ -58,13 +63,6 @@
     padctl.url = "github:BANANASJIM/padctl";
 
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
-
-    # intel-lpmd package and NixOS module from the open NixOS/nixpkgs#506626.
-    # Drop this, and its uses in nixos/roles/linux/laptop.nix, once it merges.
-    nixpkgs-lpmd = {
-      url = "github:merrkry/nixpkgs/5564e2ccd42a79ea77988c2b2f3b17bac28e206d";
-      flake = false;
-    };
 
     claude-desktop-nix.url = "github:JolloDede/claude-desktop-nix";
   };
@@ -88,6 +86,7 @@
       quickshell,
       pyprland,
       panoply,
+      doubletake,
       padctl,
       nixpkgs-xr,
       claude-desktop-nix,
@@ -156,6 +155,7 @@
                 zen-browser = zen-browser.packages.${node.system};
                 hyprland-flake = hyprland.packages.${node.system};
                 panoply = panoply.packages.${node.system}.default;
+                doubletake = doubletake.packages.${node.system}.default;
                 hyprland-plugins = [
                   hy3.packages.${node.system}.hy3
                 ];

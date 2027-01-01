@@ -21,7 +21,7 @@ BarBlock {
     StyledText {
         text: Time.time
         font.pointSize: Theme.font.normal
-        font.bold: true
+        font.weight: Font.Bold
     }
 
     StyledText {

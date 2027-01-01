@@ -22,12 +22,18 @@ in
     wallpaper = lib.mkOption {
       description = "File in ~/.config/wallpapers to show as the desktop background.";
       type = lib.types.str;
-      default = "mountains-on-mars.png";
+      default = "code-growers-black.png";
     };
     opacity = lib.mkOption {
       description = "How opaque application backgrounds are: the terminal, GTK windows and the document viewer.";
       type = lib.types.float;
       default = 0.85;
+    };
+    terminalOpacity = lib.mkOption {
+      description = "How opaque the terminal background is. Follows `opacity` unless set.";
+      type = lib.types.float;
+      default = cfg.opacity;
+      defaultText = lib.literalExpression "config.roles.desktop.opacity";
     };
     scale = lib.mkOption {
       description = "Default scale for monitors that have no rule of their own.";
@@ -52,6 +58,7 @@ in
       pkgs.dconf
       pkgs.wl-clipboard
       pkgs.wdisplays
+      pkgs.gnome-network-displays
 
       panoply
       quickshell

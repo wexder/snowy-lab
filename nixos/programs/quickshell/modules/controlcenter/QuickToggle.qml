@@ -43,7 +43,7 @@ StyledRect {
                 Layout.fillWidth: true
                 text: root.label
                 font.pointSize: Theme.font.small
-                font.bold: true
+                font.weight: Font.Bold
                 color: root.active ? Theme.palette.onAccent : Theme.palette.text
             }
 

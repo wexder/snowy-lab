@@ -52,7 +52,7 @@ let
   # hyprlock wants "rgb(RRGGBB)" where the palette has "#RRGGBB".
   hyprlockColour = colour: "rgb(${lib.removePrefix "#" colour})";
 
-  lockFont = config.roles.quickshell.font.family;
+  lockFont = config.roles.quickshell.font.pangoFamily;
   # hyprlock cannot read SVG, so the logo is rasterised at build time, well
   # above its on-screen size so it stays sharp on a scaled display.
   lockLogo = pkgs.runCommand "lock-logo.png" { nativeBuildInputs = [ pkgs.librsvg ]; } ''
@@ -91,7 +91,6 @@ in
       # Needed to close steam
       pkgs.xdotool
       pkgs.kanshi
-      pkgs.mako
       pkgs.hypridle
       pkgs.grimblast
       pkgs.satty
@@ -194,7 +193,8 @@ in
         wallpaper = [
           {
             monitor = "";
-            path = "${config.home.homeDirectory}/.config/wallpapers";
+            # A single file: given the directory, hyprpaper rotates through it.
+            path = "${config.home.homeDirectory}/.config/wallpapers/${cfg.wallpaper}";
             fit_mode = "cover";
           }
         ];
@@ -238,7 +238,10 @@ in
       enable = true;
       configType = "lua";
       package = hyprland-flake.hyprland;
-      portalPackage = hyprland-flake.xdg-desktop-portal-hyprland;
+      # From nixpkgs rather than the Hyprland flake, whose release pins 1.4.0:
+      # screen sharing can stop producing frames before 1.5.0. The portal only
+      # talks to the compositor over Wayland, so the versions need not match.
+      portalPackage = pkgs.xdg-desktop-portal-hyprland;
       plugins = hyprland-plugins;
       xwayland.enable = true;
       systemd.enable = true;

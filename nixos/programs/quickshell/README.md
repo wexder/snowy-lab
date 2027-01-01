@@ -58,6 +58,23 @@ likewise stay until dismissed.
 The QML defaults in `config/Config.qml` mirror the nix defaults, so the config
 also runs standalone with `qs -p .`.
 
+## Screen mirroring
+
+The control centre's "Screen mirroring" row mirrors to AirPlay receivers
+through [doubletake](https://github.com/omarroth/doubletake). Expand it and
+pick a receiver: the panel closes so the portal can ask which screen to share,
+and comes back if the receiver wants a PIN. Clicking the receiver again, or the
+row itself, stops mirroring.
+
+`doubletake.service` (a user unit) is started when the list opens and stopped
+after 30 s with the list closed and nothing mirrored, because the daemon scans
+the network the whole time it runs. To see what it is doing:
+
+```
+journalctl --user -u doubletake
+doubletake ctl status
+```
+
 ## Keybinds
 
 Bound in `../hyprland/hyprland.lua`, driven through the `qs-ipc` wrapper:

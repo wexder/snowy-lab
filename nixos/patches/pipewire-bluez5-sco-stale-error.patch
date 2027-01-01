@@ -1,0 +1,18 @@
+--- a/spa/plugins/bluez5/backend-native.c
++++ b/spa/plugins/bluez5/backend-native.c
+@@ -2814,6 +2814,15 @@
+ 
+ 	spa_log_debug(backend->log, "transport %p: enter sco_acquire_cb", t);
+ 
++	/*
++	 * The SCO transport outlives profile switches. If it was released while
++	 * the sink was running, media-sink flagged the release as an error, and
++	 * that state is still here. Clear it, or the nodes of this new session
++	 * see the stale error on acquire and fail before SCO even connects.
++	 */
++	if (t->state == SPA_BT_TRANSPORT_STATE_ERROR)
++		spa_bt_transport_set_state(t, SPA_BT_TRANSPORT_STATE_IDLE);
++
+ 	if (optional || t->fd > 0)
+ 		sock = t->fd;
+ 	else

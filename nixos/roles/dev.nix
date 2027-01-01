@@ -3,9 +3,11 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.roles.dev;
-in {
+in
+{
   options.roles.dev = {
     enable = lib.mkEnableOption "Enable dev tools";
     android = lib.mkEnableOption "Enable android dev tools";
@@ -14,6 +16,7 @@ in {
       default = 30;
       description = "Delete .direnv dirs under ~/development not used for this many days, so nix.gc can collect their roots";
     };
+    sshfs = lib.mkEnableOption "Enable polar bear sshfs mount";
   };
 
   config = lib.mkIf cfg.enable {

@@ -9,6 +9,7 @@ import qs.services as Services
 OverlayPanel {
     id: root
 
+    name: "notificationCenter"
     shown: Services.Panels.notificationCenter
     onDismissed: Services.Panels.close("notificationCenter")
 
@@ -32,7 +33,7 @@ OverlayPanel {
                 Layout.fillWidth: true
                 text: "Notifications"
                 font.pointSize: Theme.font.title
-                font.bold: true
+                font.weight: Font.Bold
             }
 
             IconButton {

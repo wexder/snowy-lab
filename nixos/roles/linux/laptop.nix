@@ -2,15 +2,12 @@
   config,
   pkgs,
   lib,
-  nixpkgs-lpmd,
   ...
 }:
 let
   cfg = config.roles.laptop;
 in
 {
-  imports = [ "${nixpkgs-lpmd}/nixos/modules/services/hardware/intel-lpmd.nix" ];
-
   options.roles.laptop = {
     enable = lib.mkEnableOption "Enable laptop";
     intelLpmd = lib.mkEnableOption "Intel low power mode daemon (hybrid Intel CPUs only)";
@@ -36,14 +33,21 @@ in
     # and the full frequency range available — no hard caps, so no sluggishness.
     services.power-profiles-daemon.enable = true;
 
+    # After suspend the per-core EPP/EPB hints can come back at kernel defaults
+    # (balance_performance / 4) while PPD still reports the old profile, and
+    # setting the same profile again is a no-op. Restarting the daemon makes it
+    # re-apply the saved profile to every core.
+    powerManagement.resumeCommands = ''
+      ${config.systemd.package}/bin/systemctl --no-block restart power-profiles-daemon.service
+    '';
+
     # Experimental: on Panther Lake this moves the SoC power slider with the
     # firmware workload hints instead of leaving it fixed per profile. Upstream
     # ships every profile switched off; auto on the two battery-relevant ones is
     # what CachyOS does. Keep only if powerstat shows it earns its place.
     services.intel-lpmd = lib.mkIf cfg.intelLpmd {
       enable = true;
-      package = pkgs.callPackage "${nixpkgs-lpmd}/pkgs/by-name/in/intel-lpmd/package.nix" { };
-      overrideDefaults = {
+      configOverrides = {
         BalancedDef = 0;
         PowersaverDef = 0;
       };

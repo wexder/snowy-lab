@@ -14,7 +14,7 @@ BarBlock {
 
     onClicked: event => {
         if (event.button === Qt.RightButton)
-            Quickshell.execDetached([Config.behaviour.audioMixer]);
+            Services.Launch.app([Config.behaviour.audioMixer]);
         else
             Services.Audio.toggleMute();
     }

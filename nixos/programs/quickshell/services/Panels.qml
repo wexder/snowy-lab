@@ -4,19 +4,20 @@ import Quickshell
 import QtQuick
 
 // Which overlay panels are open. Bar widgets and IPC both flip these flags, and
-// the panels themselves are lazily loaded off them — nothing is instantiated
-// until it is first opened.
+// each panel shows or hides itself off them. The panels are built once, in the
+// background at startup (shell.qml), and kept.
 Singleton {
     id: root
 
     property bool launcher: false
     property bool clipboard: false
+    property bool otp: false
     property bool controlCenter: false
     property bool notificationCenter: false
     property bool calendar: false
 
-    readonly property list<string> names: ["launcher", "clipboard", "controlCenter", "notificationCenter", "calendar"]
-    readonly property bool anyOpen: launcher || clipboard || controlCenter || notificationCenter || calendar
+    readonly property list<string> names: ["launcher", "clipboard", "otp", "controlCenter", "notificationCenter", "calendar"]
+    readonly property bool anyOpen: launcher || clipboard || otp || controlCenter || notificationCenter || calendar
 
     // Only one panel is open at a time; opening one closes the rest.
     function open(name: string): void {

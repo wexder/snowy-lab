@@ -15,8 +15,22 @@ StyledRect {
     radius: Theme.radius.normal
     color: Theme.palette.surface
 
-    Component.onCompleted: Services.Media.subscribers++
-    Component.onDestruction: Services.Media.subscribers--
+    // Position is polled only while someone is looking at it. The control
+    // centre is kept alive while closed, so this follows whether it is open
+    // rather than whether the card exists.
+    property bool watching: false
+    readonly property bool shouldWatch: Services.Panels.controlCenter
+
+    function setWatching(on: bool): void {
+        if (on === root.watching)
+            return;
+        root.watching = on;
+        Services.Media.subscribers += on ? 1 : -1;
+    }
+
+    onShouldWatchChanged: setWatching(shouldWatch)
+    Component.onCompleted: setWatching(shouldWatch)
+    Component.onDestruction: setWatching(false)
 
     RowLayout {
         anchors.fill: parent
@@ -46,7 +60,7 @@ StyledRect {
                 Layout.fillWidth: true
                 text: Services.Media.title || "Nothing playing"
                 font.pointSize: Theme.font.small
-                font.bold: true
+                font.weight: Font.Bold
             }
 
             StyledText {

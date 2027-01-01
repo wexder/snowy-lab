@@ -1,14 +1,23 @@
 {
   config,
+  options,
   lib,
   pkgs,
   ...
-}: {
+}:
+let
+  # Some hosts pull this module in without picking a desktop kind.
+  kind = if options.roles.desktop.kind.isDefined then config.roles.desktop.kind else null;
+in
+{
   services.kanshi = {
-    enable = true;
-    systemdTarget = "sway-session.target";
+    # Hosts add their own profiles; the ones below predate Hyprland and only
+    # apply under sway, so a Hyprland host without any of its own keeps
+    # Hyprland's monitor rules instead of running kanshi.
+    enable = kind == "sway" || config.services.kanshi.settings != [ ];
+    systemdTarget = if kind == "hyprland" then "hyprland-session.target" else "sway-session.target";
 
-    settings = [
+    settings = lib.optionals (kind == "sway") [
       {
         profile.outputs = [
           {

@@ -53,6 +53,7 @@ Singleton {
         readonly property string family: Config.font.family
         readonly property string mono: Config.font.mono
         readonly property string symbols: Config.font.symbols
+        readonly property int weight: Config.font.weight
 
         readonly property int tiny: Config.font.size - 3
         readonly property int small: Config.font.size - 2

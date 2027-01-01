@@ -12,6 +12,7 @@ import qs.services as Services
 OverlayPanel {
     id: root
 
+    name: "launcher"
     shown: Services.Panels.launcher
     onDismissed: Services.Panels.close("launcher")
 
@@ -30,6 +31,7 @@ OverlayPanel {
     onShownChanged: {
         if (shown) {
             query = "";
+            input.text = "";
             selectedIndex = 0;
             input.forceActiveFocus();
         }
@@ -46,7 +48,7 @@ OverlayPanel {
         const entry = root.results[root.selectedIndex];
         if (!entry)
             return;
-        Services.Apps.launch(entry);
+        Services.Apps.launch(entry, root.query);
         root.close();
     }
 
@@ -92,6 +94,7 @@ OverlayPanel {
                     placeholderTextColor: Theme.palette.muted
                     color: Theme.palette.text
                     font.family: Theme.font.family
+                    font.weight: Theme.font.weight
                     font.pointSize: Theme.font.normal
                     selectByMouse: true
                     selectionColor: Theme.palette.accent
@@ -148,7 +151,7 @@ OverlayPanel {
                     StyledText {
                         text: root.calcResult
                         font.pointSize: Theme.font.title
-                        font.bold: true
+                        font.weight: Font.Bold
                         color: Theme.palette.accent
                     }
 
@@ -210,7 +213,7 @@ OverlayPanel {
                             Layout.fillWidth: true
                             text: entryRow.modelData.name
                             font.pointSize: Theme.font.small
-                            font.bold: entryRow.selected
+                            font.weight: entryRow.selected ? Font.Bold : Theme.font.weight
                         }
 
                         StyledText {

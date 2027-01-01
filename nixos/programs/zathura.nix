@@ -34,7 +34,7 @@ in
     programs.zathura = {
       enable = true;
       options = {
-        font = "${font.family} 11";
+        font = "${font.pangoFamily} ${toString font.appSize}";
         selection-clipboard = "clipboard";
         adjust-open = "width";
         guioptions = "s";

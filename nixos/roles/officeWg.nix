@@ -31,7 +31,7 @@ in
     environment.etc = {
       "systemd/resolved.conf.d/vpn.conf".text = ''
         [Resolve]
-        DNS=192.168.240.193 192.168.240.178
+        DNS=192.168.240.206 192.168.240.193
         Domains=~office.local-k8s.tech. ~office.vpn.
       '';
     };

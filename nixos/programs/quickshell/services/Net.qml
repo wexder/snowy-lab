@@ -71,8 +71,22 @@ Singleton {
         Networking.wifiEnabled = !Networking.wifiEnabled;
     }
 
+    // The scanner keeps requesting scans for as long as it is enabled, and
+    // every Wi-Fi scan briefly takes the radio Bluetooth shares — audible as
+    // dropouts in Bluetooth headphones. So it only runs for a short while.
     function rescan(): void {
-        if (root.wifi)
-            root.wifi.scannerEnabled = true;
+        if (!root.wifi)
+            return;
+        root.wifi.scannerEnabled = true;
+        scanStop.restart();
+    }
+
+    Timer {
+        id: scanStop
+        interval: 15000
+        onTriggered: {
+            if (root.wifi)
+                root.wifi.scannerEnabled = false;
+        }
     }
 }

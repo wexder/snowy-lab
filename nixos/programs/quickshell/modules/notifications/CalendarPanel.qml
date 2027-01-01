@@ -8,6 +8,7 @@ import qs.services as Services
 OverlayPanel {
     id: root
 
+    name: "calendar"
     shown: Services.Panels.calendar
     onDismissed: Services.Panels.close("calendar")
 
@@ -43,7 +44,7 @@ OverlayPanel {
                 horizontalAlignment: Text.AlignHCenter
                 text: Qt.formatDateTime(root.viewDate, "MMMM yyyy")
                 font.pointSize: Theme.font.large
-                font.bold: true
+                font.weight: Font.Bold
             }
 
             IconButton {
@@ -68,7 +69,7 @@ OverlayPanel {
                     horizontalAlignment: Text.AlignHCenter
                     text: modelData
                     font.pointSize: Theme.font.tiny
-                    font.bold: true
+                    font.weight: Font.Bold
                     color: Theme.palette.muted
                 }
             }
@@ -114,7 +115,7 @@ OverlayPanel {
                         anchors.centerIn: parent
                         text: cell.cellDate.getDate()
                         font.pointSize: Theme.font.small
-                        font.bold: cell.isToday
+                        font.weight: cell.isToday ? Font.Bold : Theme.font.weight
                         color: cell.isToday ? Theme.palette.onAccent : cell.inMonth ? Theme.palette.text : Theme.palette.muted
                         opacity: cell.inMonth ? 1 : 0.4
                     }
