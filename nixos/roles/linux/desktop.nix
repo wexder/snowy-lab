@@ -285,11 +285,6 @@ in
                 path = "/home/wexder/.local/share/DBeaverData/workspace6";
                 devices = [ "polar-bear" ];
               };
-              "dbeaver" = {
-                id = "dbeaver";
-                path = "/home/wexder/.local/share/DBeaverData/workspace6";
-                devices = [ "polar-bear" ];
-              };
             };
             devices = {
               polar-bear = {
