@@ -3,6 +3,7 @@
   pkgs,
   stable,
   zen-browser,
+  helium-browser,
   hyprland,
   lib,
   ...
@@ -109,6 +110,7 @@ in
           stable.wallutils
 
           zen-browser.default
+          helium-browser.default
           stable.chromium
           pkgs.thunderbird
 
@@ -276,6 +278,11 @@ in
               "obsidian" = {
                 id = "obsidian";
                 path = "/home/wexder/obsidian/";
+                devices = [ "polar-bear" ];
+              };
+              "dbeaver" = {
+                id = "dbeaver";
+                path = "/home/wexder/.local/share/DBeaverData/workspace6";
                 devices = [ "polar-bear" ];
               };
               "dbeaver" = {

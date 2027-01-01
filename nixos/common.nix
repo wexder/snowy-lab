@@ -34,9 +34,19 @@
         "flakes"
       ];
       trusted-users = [ "wexder" ];
-      substituters = [ "https://hyprland.cachix.org" ];
+      substituters = [
+        "https://nix-community.cachix.org?priority=1"
+        "https://numtide.cachix.org?priority=2"
+        "https://cache.nixos.org?priority=3"
+        "https://hyprland.cachix.org"
+      ];
       trusted-substituters = [ "https://hyprland.cachix.org" ];
-      trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
+      trusted-public-keys = [
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE="
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      ];
     };
   };
   programs.nix-ld.enable = true;

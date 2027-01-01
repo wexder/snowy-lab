@@ -32,7 +32,7 @@ in
       "systemd/resolved.conf.d/vpn.conf".text = ''
         [Resolve]
         DNS=192.168.240.206 192.168.240.193
-        Domains=~office.local-k8s.tech. ~office.vpn.
+        Domains=~office.local-k8s.tech. ~office.vpn. ~k8s.local-k8s.tech.
       '';
     };
 
@@ -49,6 +49,9 @@ in
               "192.168.251.0/24"
               "192.168.250.0/24"
               "192.168.240.0/24"
+              # Not 192.168.69.0/24: that is the home LAN, and routing it here
+              # would cut polar-fox and puffin off from their own gateway.
+              "192.168.68.0/24"
 
               "10.10.10.0/24"
               "10.10.20.0/24"

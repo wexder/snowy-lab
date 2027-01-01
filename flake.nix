@@ -26,6 +26,9 @@
 
     tuxedo-nixos.url = "github:sund3RRR/tuxedo-nixos";
 
+    helium.url = "github:vikingnope/helium-browser-nix-flake";
+    helium.inputs.nixpkgs.follows = "nixpkgs";
+
     nix-darwin.url = "github:nix-darwin/nix-darwin";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -80,6 +83,7 @@
       nixos-generators,
       stable,
       zen-browser,
+      helium,
       tuxedo-nixos,
       hyprland,
       hy3,
@@ -153,6 +157,7 @@
                 hostName = host;
                 stable = stablePkgs;
                 zen-browser = zen-browser.packages.${node.system};
+                helium-browser = helium.packages.${node.system};
                 hyprland-flake = hyprland.packages.${node.system};
                 panoply = panoply.packages.${node.system}.default;
                 doubletake = doubletake.packages.${node.system}.default;

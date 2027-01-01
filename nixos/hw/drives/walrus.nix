@@ -28,7 +28,7 @@
                 type = "luks";
                 name = "cryptroot";
                 extraOpenArgs = [
-                  "--allow-discards"
+                  # "--allow-discards"
                   "--perf-no_read_workqueue"
                   "--perf-no_write_workqueue"
                 ];
@@ -53,6 +53,7 @@
                         "subvol=root"
                         "compress=zstd"
                         "noatime"
+                        "nodiscard"
                       ];
                     };
                     "/home" = {
@@ -61,6 +62,7 @@
                         "subvol=home"
                         "compress=zstd"
                         "noatime"
+                        "nodiscard"
                       ];
                     };
                     "/nix" = {
@@ -69,6 +71,7 @@
                         "subvol=nix"
                         "compress=zstd"
                         "noatime"
+                        "nodiscard"
                       ];
                     };
                     "/persist" = {
@@ -77,6 +80,7 @@
                         "subvol=persist"
                         "compress=zstd"
                         "noatime"
+                        "nodiscard"
                       ];
                     };
                     "/log" = {
@@ -85,10 +89,16 @@
                         "subvol=log"
                         "compress=zstd"
                         "noatime"
+                        "nodiscard"
                       ];
                     };
                     "/swap" = {
                       mountpoint = "/swap";
+                      mountOptions = [
+                        "subvol=swap"
+                        "noatime"
+                        "nodiscard"
+                      ];
                       swap.swapfile.size = "64G";
                     };
                   };

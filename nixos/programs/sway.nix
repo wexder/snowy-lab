@@ -88,7 +88,6 @@ in
           # kanshi
           { command = "kanshi"; }
 
-          { command = "tuxedo-control-center"; }
 
           # lan-mouse
           # { command = "lan-mouse --daemon"; }

@@ -52,6 +52,7 @@ in
       pkgs.kooha
       pkgs.tigervnc
       pkgs.tesseract
+      pkgs.voxtype
 
       pkgs.dbus
       pkgs.kdePackages.kdeconnect-kde

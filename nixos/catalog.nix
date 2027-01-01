@@ -15,6 +15,13 @@
       system = system.x86_64-linux;
     };
 
+    iceberg = {
+      config = ./hosts/iceberg.nix;
+      hw = ./hw/iceberg.nix;
+      home = ./home/iceberg.nix;
+      system = system.x86_64-linux;
+    };
+
     snowplow = {
       config = ./hosts/snowplow.nix;
       hw = ./hw/snowplow.nix;

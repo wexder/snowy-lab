@@ -9,6 +9,8 @@ resize-overlay = never
 macos-titlebar-style = hidden
 app-notifications = no-clipboard-copy
 auto-update = off
+clipboard-read = allow
+clipboard-write = allow
 # Spacing for long reading: more room between lines, and a margin that keeps
 # text off the window edge (balanced, so the grid sits centred).
 adjust-cell-height = 15%
