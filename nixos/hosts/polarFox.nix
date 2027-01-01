@@ -52,6 +52,7 @@
     dev = {
       enable = true;
       android = true;
+      sshfs = true;
     };
     desktop = {
       enable = true;
