@@ -63,6 +63,22 @@ in
       example = false;
       type = lib.types.bool;
     };
+
+    padctl = lib.mkOption {
+      default = true;
+      description = "Run the padctl gamepad compatibility daemon";
+      type = lib.types.bool;
+    };
+    lutris = lib.mkOption {
+      default = true;
+      description = "Install Lutris";
+      type = lib.types.bool;
+    };
+    prismlauncher = lib.mkOption {
+      default = true;
+      description = "Install Prism Launcher";
+      type = lib.types.bool;
+    };
   };
 
   config = lib.mkIf cfg.enable (
@@ -85,26 +101,10 @@ in
           pkgs.protonup-ng
           pkgs.mangohud
           pkgs.gamescope
-          # pkgs.prismlauncher
-          # pkgs.lutris
           pkgs.moonlight-qt
-          # padctl
-        ];
-
-        # systemd.user.services.padctl = {
-        #   description = "padctl gamepad compatibility daemon";
-        #   after = [ "graphical-session.target" ];
-        #   wantedBy = [ "default.target" ];
-        #   serviceConfig = {
-        #     Type = "simple";
-        #     ExecStart = "${padctl}/bin/padctl --config-dir %h/.local/share/padctl/devices";
-        #     Restart = "on-failure";
-        #     RestartSec = 3;
-        #     StateDirectory = "padctl";
-        #   };
-        # };
-
-        # services.udev.packages = [ padctlUdevRules ];
+        ]
+        ++ lib.optional cfg.prismlauncher pkgs.prismlauncher
+        ++ lib.optional cfg.lutris pkgs.lutris;
 
         # Explicit fallback rules for libusb-claimed devices that padctl supports.
         # The generated 60-padctl.rules should cover these, but this guarantees
@@ -127,6 +127,24 @@ in
         # Adding the user to the input group guarantees access in all cases.
         users.users.wexder.extraGroups = [ "input" ];
       }
+      (lib.mkIf cfg.padctl {
+        environment.systemPackages = [ padctl ];
+
+        systemd.user.services.padctl = {
+          description = "padctl gamepad compatibility daemon";
+          after = [ "graphical-session.target" ];
+          wantedBy = [ "default.target" ];
+          serviceConfig = {
+            Type = "simple";
+            ExecStart = "${padctl}/bin/padctl --config-dir %h/.local/share/padctl/devices";
+            Restart = "on-failure";
+            RestartSec = 3;
+            StateDirectory = "padctl";
+          };
+        };
+
+        services.udev.packages = [ padctlUdevRules ];
+      })
       (lib.mkIf cfg.server {
         services.sunshine = {
           enable = true;

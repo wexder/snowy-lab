@@ -59,6 +59,9 @@
     };
     games = {
       enable = true;
+      padctl = false;
+      lutris = false;
+      prismlauncher = false;
     };
     mccDev = {
       enable = true;
