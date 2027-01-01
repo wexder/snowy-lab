@@ -52,6 +52,7 @@ in
           package = hyprlandPkgs.mesa;
           package32 = hyprlandPkgs.pkgsi686Linux.mesa;
         };
+
         # services.blueman.enable = true;
         programs.thunar = {
           enable = true;
@@ -61,6 +62,7 @@ in
             pkgs.thunar-volman
           ];
         };
+
         # Thunar keeps its preferences in xfconf, and gets its thumbnails from
         # tumbler.
         programs.xfconf.enable = true;

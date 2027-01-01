@@ -65,6 +65,8 @@
       url = "github:merrkry/nixpkgs/5564e2ccd42a79ea77988c2b2f3b17bac28e206d";
       flake = false;
     };
+
+    claude-desktop-nix.url = "github:JolloDede/claude-desktop-nix";
   };
 
   outputs =
@@ -88,6 +90,7 @@
       panoply,
       padctl,
       nixpkgs-xr,
+      claude-desktop-nix,
       ...
     }@attrs:
     let
@@ -161,6 +164,7 @@
                 padctlSrc = padctl;
                 quickshell_pkg = quickshell.packages.${node.system}.default;
                 xr_pkgs = nixpkgs-xr.packages.${node.system};
+                claude_desktop = claude-desktop-nix.packages.${node.system}.default;
                 isLinux = true;
               };
             in

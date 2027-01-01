@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  claude_desktop,
   ...
 }:
 {
@@ -31,6 +32,7 @@
     # pkgs.lychee-slicer # testing
     pkgs.platformio # testing
     pkgs.python3 # testing
+    claude_desktop
   ];
 
   # networking.extraHosts = ''
@@ -58,6 +60,7 @@
     };
     games = {
       enable = true;
+      server = true;
     };
     mccDev = {
       enable = true;
