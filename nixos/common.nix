@@ -141,7 +141,6 @@
         file = ./secrets/walrus_cg_wg_pk.age;
       };
       puffinWgPk.file = ./secrets/puffin_cg_wg_pk.age;
-      attic_env.file = ./secrets/attic.age;
       gdBikeshWg.file = ./secrets/wg_gd_bikest.age;
       oictOpenvpn.file = ./secrets/oict_openvpn.age;
     };
