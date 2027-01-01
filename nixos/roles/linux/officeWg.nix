@@ -22,7 +22,7 @@ in {
       (
         commonMountOptions
         // {
-          what = "192.168.240.111:/mnt/main_pool/private/media/ebooks/";
+          what = "10.10.30.112:/mnt/main_pool/private/media/ebooks/";
           where = "/mnt/nas/ebooks";
         }
       )
@@ -30,21 +30,21 @@ in {
       (
         commonMountOptions
         // {
-          what = "192.168.240.111:/mnt/main_pool/private/media/movies/";
+          what = "10.10.30.112:/mnt/main_pool/private/media/movies/";
           where = "/mnt/nas/movies";
         }
       )
       (
         commonMountOptions
         // {
-          what = "192.168.240.111:/mnt/main_pool/private/media/shows/";
+          what = "10.10.30.112:/mnt/main_pool/private/media/shows/";
           where = "/mnt/nas/shows";
         }
       )
       (
         commonMountOptions
         // {
-          what = "192.168.240.111:/mnt/main_pool/private/media/travel_videos/";
+          what = "10.10.30.112:/mnt/main_pool/private/media/travel_videos/";
           where = "/mnt/nas/travel_videos";
         }
       )
