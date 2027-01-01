@@ -15,6 +15,7 @@ in
   config = lib.mkIf cfg.enable {
     services.ollama = {
       enable = true;
+      package = if config.gpus.nvidia.enable then pkgs.ollama-cuda else pkgs.ollama;
       openFirewall = false;
       host = "0.0.0.0";
       environmentVariables = {

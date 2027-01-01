@@ -4,10 +4,11 @@
   hostName,
   lib,
   ...
-}: {
+}:
+{
   system.stateVersion = "24.05";
 
-  imports = [./roles];
+  imports = [ ./roles ];
   nixpkgs.config = {
     allowUnfree = true;
     allowBroken = true;
@@ -43,12 +44,6 @@
       ];
     };
   };
-  nix.optimise.automatic = true;
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  nix.settings.trusted-users = ["wexder"];
   programs.nix-ld.enable = true;
 
   # latest kernel
@@ -67,6 +62,9 @@
     pkgs.htop
     pkgs.jq
     pkgs.neovim-unwrapped
+    pkgs.imagemagick # nvim images
+    pkgs.ghostscript # nvim pdf
+    pkgs.mermaid-cli # nvim diagrams
     pkgs.tree-sitter
     pkgs.wget
     pkgs.curl
@@ -93,6 +91,10 @@
     };
   };
 
+  programs.mosh = {
+    enable = true;
+  };
+
   security.polkit = {
     enable = true;
   };
@@ -102,14 +104,14 @@
     isNormalUser = true;
     home = "/home/wexder";
     description = "wexder";
-    extraGroups = ["wheel"];
+    extraGroups = [ "wheel" ];
     hashedPasswordFile = lib.mkDefault "/etc/passwordFile-wexder";
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMkKyMS0O7nzToTh/3LCrwJB++zc29R8U6UlzfzT0xV9"
     ];
   };
 
-  environment.shells = with pkgs; [zsh];
+  environment.shells = with pkgs; [ zsh ];
   users.defaultUserShell = pkgs.zsh;
   programs.zsh.enable = true;
   systemd.oomd.enable = true;
@@ -129,6 +131,9 @@
       walrusWgPk = {
         file = ./secrets/walrus_cg_wg_pk.age;
       };
+      attic_env.file = ./secrets/attic.age;
+      gdBikeshWg.file = ./secrets/wg_gd_bikest.age;
+      oictOpenvpn.file = ./secrets/oict_openvpn.age;
     };
 
     identityPaths = [

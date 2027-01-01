@@ -13,7 +13,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    nixpkgs.config.cudaSupport = true;
+    # No global cudaSupport: it forces local rebuilds of firefox, opencv,
+    # onnxruntime, ... Enable CUDA per package instead (see roles/linux/llm.nix).
+    nix.settings = {
+      substituters = [ "https://cache.nixos-cuda.org" ];
+      trusted-public-keys = [
+        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      ];
+    };
     # Enable OpenGL
     hardware.graphics = {
       enable = true;

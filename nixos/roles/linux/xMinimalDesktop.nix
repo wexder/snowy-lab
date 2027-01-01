@@ -1,7 +1,8 @@
-{ config
-, pkgs
-, lib
-, ...
+{
+  config,
+  pkgs,
+  lib,
+  ...
 }:
 let
   cfg = config.roles.xMinimalDesktop;
@@ -28,7 +29,11 @@ in
     services.xrdp.defaultWindowManager = "startplasma-x11";
     services.xrdp.openFirewall = true;
 
-    environment.systemPackages = [ pkgs.firefox ];
+    environment.systemPackages = [
+      pkgs.firefox
+      pkgs.chromium
+      pkgs.waypipe
+    ];
 
   };
 }

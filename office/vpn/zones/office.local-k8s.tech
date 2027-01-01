@@ -1,6 +1,6 @@
 $ORIGIN office.local-k8s.tech.
 @	3600 IN	SOA sns.dns.icann.org. noc.dns.icann.org. (
-				2017042745 ; serial
+				2017042746 ; serial
 				7200       ; refresh (2 hours)
 				3600       ; retry (1 hour)
 				1209600    ; expire (2 weeks)

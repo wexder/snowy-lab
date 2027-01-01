@@ -52,61 +52,63 @@ in
     };
   };
   config = lib.mkIf cfg.enable ({
-    services.wyoming.openwakeword = {
-      enable = true;
-      preloadModels = [
-        "hey_jarvis"
-        "ok_nabu"
-      ];
-    };
-    services.wyoming.piper = {
-      package = piper;
-      servers = {
-        default = {
-          voice = "en_US-danny-low";
-          uri = "tcp://0.0.0.0:10200";
-          streaming = true;
-          enable = true;
-        };
-      };
-    };
-    services.wyoming.faster-whisper = {
-      servers = {
-        default = {
-          enable = true;
-          model = "turbo";
-          uri = "tcp://0.0.0.0:10300";
-          language = "en";
-          device = "cuda";
-          useTransformers = false;
-        };
-      };
-    };
-    systemd.services.wyoming-piper-default = {
-      serviceConfig = {
-        ExecStart = lib.mkForce (
-          utils.escapeSystemdExecArgs ([
-            (lib.getExe piper)
-            "--data-dir"
-            "/var/lib/wyoming/piper"
-            "--uri"
-            "tcp://0.0.0.0:10200"
-            "--use-cuda"
-            "--voice"
-            "en_US-danny-low"
-            "--speaker"
-            "0"
-            "--length-scale"
-            "1.000000"
-            "--noise-scale"
-            "0.667000"
-            "--noise-w"
-            "0.333000"
-            "--streaming"
-          ])
-        );
-        ProcSubset = lib.mkForce "all";
-      };
-    };
+    environment.systemPackages = [
+      pkgs.whisper-cpp
+    ];
+    # services.wyoming.openwakeword = {
+    #   enable = true;
+    #   preloadModels = [
+    #     "hey_jarvis"
+    #     "ok_nabu"
+    #   ];
+    # };
+    # services.wyoming.piper = {
+    #   package = piper;
+    #   servers = {
+    #     default = {
+    #       voice = "en_US-danny-low";
+    #       uri = "tcp://0.0.0.0:10200";
+    #       streaming = true;
+    #       enable = true;
+    #     };
+    #   };
+    # };
+    # services.wyoming.faster-whisper = {
+    #   servers = {
+    #     default = {
+    #       enable = true;
+    #       model = "auto";
+    #       uri = "tcp://0.0.0.0:10300";
+    #       language = "en";
+    #       device = "cuda";
+    #     };
+    #   };
+    # };
+    # systemd.services.wyoming-piper-default = {
+    #   serviceConfig = {
+    #     ExecStart = lib.mkForce (
+    #       utils.escapeSystemdExecArgs ([
+    #         (lib.getExe piper)
+    #         "--data-dir"
+    #         "/var/lib/wyoming/piper"
+    #         "--uri"
+    #         "tcp://0.0.0.0:10200"
+    #         "--use-cuda"
+    #         "--voice"
+    #         "en_US-danny-low"
+    #         "--speaker"
+    #         "0"
+    #         "--length-scale"
+    #         "1.000000"
+    #         "--noise-scale"
+    #         "0.667000"
+    #         "--noise-w"
+    #         "0.333000"
+    #         "--streaming"
+    #       ])
+    #     );
+    #     ProcSubset = lib.mkForce "all";
+    #   };
+    # };
   });
 }

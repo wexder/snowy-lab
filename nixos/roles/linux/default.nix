@@ -1,5 +1,6 @@
-{...}: {
+{ ... }: {
   imports = [
+    ./ai.nix
     ./3d.nix
     ./cad.nix
     ./desktop.nix

@@ -1,10 +1,13 @@
 {
   config,
   lib,
+  isLinux,
   ...
-}: let
+}:
+let
   cfg = config.roles.officeWg;
-in {
+in
+{
   options.roles.officeWg = {
     enable = lib.mkEnableOption "Enable office wireguard";
     address = lib.mkOption {

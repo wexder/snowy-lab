@@ -1,15 +1,26 @@
-{ pkgs
-, config
-, ...
+{
+  pkgs,
+  config,
+  ...
 }:
 let
   caddy = pkgs.callPackage ./caddy { };
   hostnames = (import ./hostnames.nix { }).caddy.office;
-  virtualHosts = builtins.mapAttrs
-    (k: { port, ip }: {
+  virtualHosts = builtins.mapAttrs (
+    k:
+    {
+      port,
+      ip,
+      transport ? "",
+      proxyExtraConfig ? "",
+    }:
+    {
       extraConfig = ''
         encode gzip
-        reverse_proxy ${ip}:${builtins.toString port}
+        reverse_proxy ${ip}:${builtins.toString port} {
+            ${transport}
+            ${proxyExtraConfig}
+        }
         tls {
             load /var/lib/acme/office.local-k8s.tech/full.pem /var/lib/acme/.office.local-k8s.tech/full.pem
         }
@@ -18,8 +29,8 @@ let
             format console
         }
       '';
-    })
-    hostnames;
+    }
+  ) hostnames;
 in
 {
   boot.kernel.sysctl = {
@@ -27,7 +38,11 @@ in
     "net.core.wmem_max" = 7500000;
   };
 
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+    30036
+  ];
 
   security.acme = {
     acceptTerms = true;
@@ -54,8 +69,7 @@ in
     virtualHosts = virtualHosts // { };
     environmentFile = config.age.secrets.oudaddy.path;
 
-    globalConfig = ''
-    '';
+    globalConfig = '''';
   };
 
   systemd.services.caddy.serviceConfig = {

@@ -28,4 +28,8 @@ in {
   "snowball_cg_wg_pk.age".publicKeys = users ++ machines;
   "walrus_cg_wg_pk.age".publicKeys = users ++ machines;
   "air_cg_wg_pk.age".publicKeys = users ++ machines;
+  "attic.age".publicKeys = users ++ machines;
+  "wg_gd_bikest.age".publicKeys = users ++ machines;
+
+  "oict_openvpn.age".publicKeys = users ++ machines;
 }
