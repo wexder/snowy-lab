@@ -99,6 +99,9 @@
       address = "192.168.250.2/32";
       privateKeyFile = config.age.secrets.polarFoxCgWgPk.path;
     };
+    directWg = {
+      enable = true;
+    };
     work = {
       enable = true;
     };

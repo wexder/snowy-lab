@@ -173,5 +173,8 @@
     gdBikeshWg = {
       enable = true;
     };
+    directWg = {
+      enable = true;
+    };
   };
 }

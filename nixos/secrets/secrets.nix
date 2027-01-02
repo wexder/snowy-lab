@@ -34,4 +34,7 @@ in {
   "wg_gd_bikest.age".publicKeys = users ++ machines;
 
   "oict_openvpn.age".publicKeys = users ++ machines;
+
+  "polar_fox_direct_wg_pk.age".publicKeys = users ++ [ polar-fox ];
+  "polar_bear_direct_wg_pk.age".publicKeys = users ++ [ polar-bear ];
 }

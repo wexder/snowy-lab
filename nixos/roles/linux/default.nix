@@ -6,6 +6,7 @@
     ./desktop.nix
     ./mullvad.nix
     ./dev.nix
+    ./directWg.nix
     ./dns.nix
     ./docker.nix
     ./flatpak.nix

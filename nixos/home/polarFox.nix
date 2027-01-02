@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -26,4 +27,10 @@
       enable = true;
     };
   };
+
+  # Let fullscreen games skip the compositor. 2 limits it to windows that
+  # declare themselves games; 1 would include every fullscreen window.
+  wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
+    hl.config({ render = { direct_scanout = 2 } })
+  '';
 }
